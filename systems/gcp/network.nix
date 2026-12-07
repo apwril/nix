@@ -70,9 +70,21 @@
         ];
         routingPolicyRules = [
           {
+            # keep wireguard peer traffic in the main table
+            To = "10.100.0.0/24";
+            Table = "main";
+            Priority = 10251;
+          }
+          {
             From = "192.168.251.2/32";
             Table = 10252;
             Priority = 10252;
+          }
+          {
+            # send wireguard client traffic out eth0.2
+            From = "10.100.0.0/24";
+            Table = 10252;
+            Priority = 10253;
           }
         ];
       };

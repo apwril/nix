@@ -66,6 +66,12 @@ in
       description = "UDP listen port for WireGuard.";
     };
 
+    mtu = mkOption {
+      type = types.nullOr types.ints.unsigned;
+      default = null;
+      description = "Optional WireGuard interface MTU.";
+    };
+
     ips = mkOption {
       type = types.listOf types.str;
       default = [ "10.100.0.1/24" ];
@@ -124,7 +130,7 @@ in
       };
 
       wireguard.interfaces.${cfg.interface} = {
-        inherit (cfg) ips privateKeyFile;
+        inherit (cfg) ips mtu privateKeyFile;
         listenPort = cfg.port;
         peers = map (peer: filterAttrs (_: v: v != null) peer) cfg.peers;
       };
