@@ -32,8 +32,9 @@
         };
         dhcpV4Config = {
           RouteMetric = 100;
-          UseMTU = true;
           UseDomains = true;
+          UseHostname = false;
+          UseMTU = true;
         };
       };
 

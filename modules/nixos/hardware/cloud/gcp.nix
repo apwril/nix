@@ -23,13 +23,15 @@
       "8021q"
       "gve"
     ];
-    loader.grub = {
-      enable = true;
-      device = lib.mkForce "nodev";
-      efiSupport = true;
-      efiInstallAsRemovable = true;
+    loader = {
       timeout = lib.mkForce 1;
-      configurationLimit = lib.mkForce 10;
+      grub = {
+        enable = true;
+        device = lib.mkForce "nodev";
+        efiSupport = true;
+        efiInstallAsRemovable = true;
+        configurationLimit = lib.mkForce 10;
+      };
     };
   };
 

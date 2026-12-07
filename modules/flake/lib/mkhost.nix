@@ -39,7 +39,7 @@ nixpkgs.lib.nixosSystem {
       key = "nixos#hostname";
       _file = "${__curPos.file}";
 
-      networking.hostName = lib.mkDefault name;
+      networking.hostName = name;
     }
 
     {
