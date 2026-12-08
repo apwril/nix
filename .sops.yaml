@@ -1,9 +1,15 @@
 keys:
   - &april age18j66gh4akygz5xyqpr80ntgxj3atcjqvfmwg28zpausa6lc0tgms356ft0
   - &gcp age1esvj0lnx6ag8rtlc8k6lyla8yq2jpraetu343w45q38wd4u86vdq0aznje
+  - &thistle age1u48n986uvhhh3g4834qg3ps55yc0ylxt9yl02yrwlupjwxvvdeyssfvjuj
 creation_rules:
   - path_regex: ^secrets/gcp\.yaml$
     key_groups:
       - age:
           - *april
           - *gcp
+  - path_regex: ^secrets/thistle\.yaml$
+    key_groups:
+      - age:
+          - *april
+          - *thistle

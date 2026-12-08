@@ -13,6 +13,7 @@
     secrets = {
       "wireguard/private-key" = { };
       "wireguard/peers/desktop-psk" = { };
+      "wireguard/peers/thistle-psk" = { };
     };
   };
 
@@ -33,6 +34,12 @@
         publicKey = "eFEG54CyLDV5lCv2fhf/JfKKBJa9HSM3lOKO4yYDNwo=";
         presharedKeyFile = config.sops.secrets."wireguard/peers/desktop-psk".path;
         allowedIPs = [ "10.100.0.2/32" ];
+      }
+      {
+        name = "thistle";
+        publicKey = "kijI+Bk9Hm335bcqQkLeh+HWFovmKI+BfnlJKmifZQ4=";
+        presharedKeyFile = config.sops.secrets."wireguard/peers/thistle-psk".path;
+        allowedIPs = [ "10.100.0.3/32" ];
       }
     ];
   };
