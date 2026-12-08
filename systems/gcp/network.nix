@@ -4,7 +4,13 @@
     useNetworkd = true;
   };
 
-  services.resolved.enable = true;
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      LLMNR = false;
+      MulticastDNS = false;
+    };
+  };
 
   systemd.network = {
     enable = true;
@@ -34,7 +40,6 @@
           RouteMetric = 100;
           UseDomains = true;
           UseHostname = false;
-          UseMTU = true;
         };
       };
 

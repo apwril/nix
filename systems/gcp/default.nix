@@ -8,14 +8,6 @@
     ./network.nix
   ];
 
-  services.caddy = {
-    enable = true;
-    # email = "you@example.com";
-    # virtualHosts."example.com".extraConfig = ''
-    #   reverse_proxy 127.0.0.1:8080
-    # '';
-  };
-
   sops = {
     defaultSopsFile = ../../secrets/gcp.yaml;
     secrets = {

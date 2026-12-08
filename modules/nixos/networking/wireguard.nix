@@ -4,7 +4,7 @@
   ...
 }:
 let
-  inherit (lib.attrsets) filterAttrs;
+  inherit (lib.attrsets) filterAttrs optionalAttrs;
   inherit (lib.lists) optional;
   inherit (lib.modules) mkDefault mkIf;
   inherit (lib.options) mkEnableOption mkOption;
@@ -52,7 +52,7 @@ let
 in
 {
   options.infra.wireguard = {
-    enable = mkEnableOption "WireGuard VPN server";
+    enable = mkEnableOption "WireGuard VPN";
 
     interface = mkOption {
       type = types.str;
@@ -61,9 +61,9 @@ in
     };
 
     port = mkOption {
-      type = types.port;
-      default = 51820;
-      description = "UDP listen port for WireGuard.";
+      type = types.nullOr types.port;
+      default = null;
+      description = "Optional UDP listen port for WireGuard.";
     };
 
     mtu = mkOption {
@@ -119,7 +119,7 @@ in
 
     networking = {
       firewall = {
-        allowedUDPPorts = [ cfg.port ];
+        allowedUDPPorts = optional (cfg.port != null) cfg.port;
         trustedInterfaces = optional cfg.trustInterface cfg.interface;
       };
 
@@ -129,10 +129,25 @@ in
         internalInterfaces = [ cfg.interface ];
       };
 
+      nftables.tables."${cfg.interface}-mss" =
+        mkIf (cfg.nat.enable && config.networking.nftables.enable)
+          {
+            family = "inet";
+            content = ''
+              chain forward {
+                type filter hook forward priority mangle; policy accept;
+                iifname "${cfg.interface}" tcp flags syn / syn,rst tcp option maxseg size set rt mtu
+                oifname "${cfg.interface}" tcp flags syn / syn,rst tcp option maxseg size set rt mtu
+              }
+            '';
+          };
+
       wireguard.interfaces.${cfg.interface} = {
         inherit (cfg) ips mtu privateKeyFile;
-        listenPort = cfg.port;
         peers = map (peer: filterAttrs (_: v: v != null) peer) cfg.peers;
+      }
+      // optionalAttrs (cfg.port != null) {
+        listenPort = cfg.port;
       };
     };
   };
