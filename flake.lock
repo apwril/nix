@@ -1,5 +1,27 @@
 {
   "nodes": {
+    "comin": {
+      "inputs": {
+        "flake-compat": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": []
+      },
+      "locked": {
+        "lastModified": 1796635704,
+        "narHash": "sha256-cbRRXdwLBYkGL74keUyH8rI2I1B1KojfXG3PHWXWqok=",
+        "owner": "nlewo",
+        "repo": "comin",
+        "rev": "547a10f3a3ff24c776425bc518f06c778de06d89",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nlewo",
+        "repo": "comin",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796288735,
@@ -15,6 +37,7 @@
     },
     "root": {
       "inputs": {
+        "comin": "comin",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix"
       }
