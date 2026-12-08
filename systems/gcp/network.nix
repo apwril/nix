@@ -37,6 +37,7 @@
           DNSDefaultRoute = true;
         };
         dhcpV4Config = {
+          # higher metric than eth0.2 so internet egress uses eth0.2 while dhcp keeps metadata routes
           RouteMetric = 100;
           UseDomains = true;
           UseHostname = false;
@@ -62,34 +63,10 @@
             PreferredSource = "192.168.251.2";
           }
           {
-            Destination = "192.168.251.0/28";
-            Scope = "link";
-            PreferredSource = "192.168.251.2";
-            Table = 10252;
-          }
-          {
             Gateway = "192.168.251.1";
             GatewayOnLink = true;
-            Table = 10252;
-          }
-        ];
-        routingPolicyRules = [
-          {
-            # keep wireguard peer traffic in the main table
-            To = "10.100.0.0/24";
-            Table = "main";
-            Priority = 10251;
-          }
-          {
-            From = "192.168.251.2/32";
-            Table = 10252;
-            Priority = 10252;
-          }
-          {
-            # send wireguard client traffic out eth0.2
-            From = "10.100.0.0/24";
-            Table = 10252;
-            Priority = 10253;
+            Metric = 50;
+            PreferredSource = "192.168.251.2";
           }
         ];
       };
