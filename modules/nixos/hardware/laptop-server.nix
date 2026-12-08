@@ -16,6 +16,11 @@
       HandleLidSwitchExternalPower = lib.mkDefault "ignore";
       IdleAction = lib.mkDefault "ignore";
     };
+
+    # cap battery charge at ~60% for 24/7 ac operation on lenovo ideapad laptops
+    udev.extraRules = ''
+      ACTION=="add|change", SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", ATTR{conservation_mode}="1"
+    '';
   };
 
   systemd.targets = {

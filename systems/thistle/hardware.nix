@@ -53,9 +53,4 @@
   };
 
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-
-  # cap battery charge at ~60% for 24/7 ac operation on lenovo ideapad
-  services.udev.extraRules = ''
-    ACTION=="add|change", SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", ATTR{conservation_mode}="1"
-  '';
 }
