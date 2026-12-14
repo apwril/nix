@@ -103,7 +103,7 @@ in
 
       shellAliases = {
         ll = "eza -la";
-        rebuild = "sudo darwin-rebuild switch --flake github:apwril/nix#moss";
+        rebuild = "sudo darwin-rebuild switch --refresh --flake github:apwril/nix#moss";
         wg-down = "sudo wg-quick down gcp";
         wg-lan = "sudo wg-quick up gcp-lan";
         wg-lan-down = "sudo wg-quick down gcp-lan";

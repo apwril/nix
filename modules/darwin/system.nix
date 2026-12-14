@@ -94,13 +94,13 @@ in
     # copy wallpaper outside the nix store so macos keeps it across gc and apply it
     install -m 644 -o april -g staff "${wallpaper}" /Users/april/Pictures/Wallpapers/62.jpg
     /bin/launchctl asuser "$uid" /usr/bin/sudo -u april \
-      "${pkgs.desktoppr}/bin/desktoppr" /Users/april/Pictures/Wallpapers/62.jpg >/dev/null 2>&1 || true
+      "${pkgs.desktoppr}/bin/desktoppr" /Users/april/Pictures/Wallpapers/62.jpg || true
 
     # set google chrome as default browser if not already set
     current_browser="$(/bin/launchctl asuser "$uid" /usr/bin/sudo -u april "${pkgs.defaultbrowser}/bin/defaultbrowser" 2>/dev/null | /usr/bin/awk '/^\*/ {print $2}' || true)"
     if [ "$current_browser" != "chrome" ]; then
       /bin/launchctl asuser "$uid" /usr/bin/sudo -u april \
-        "${pkgs.defaultbrowser}/bin/defaultbrowser" chrome >/dev/null 2>&1 || true
+        "${pkgs.defaultbrowser}/bin/defaultbrowser" chrome || true
     fi
 
     # keep spotlight out of the nix store volume
