@@ -3,7 +3,8 @@
   ...
 }:
 let
-  adminGroup = if pkgs.stdenv.hostPlatform.isDarwin then "@admin" else "@wheel";
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  adminGroup = if isDarwin then "@admin" else "@wheel";
 in
 {
   nix = {
@@ -15,17 +16,26 @@ in
       options = "--delete-older-than 7d";
     };
 
+    # schedule store dedup on darwin instead of inline hardlinking on apfs
+    optimise.automatic = isDarwin;
+
     settings = {
       accept-flake-config = false;
       allowed-users = [ adminGroup ];
-      auto-optimise-store = true;
+      auto-optimise-store = isLinux;
+      builders-use-substitutes = true;
+      cores = 0;
       experimental-features = [
         "flakes"
         "nix-command"
       ];
+      fallback = true;
       flake-registry = "";
+      http-connections = 50;
       max-jobs = "auto";
-      sandbox = pkgs.stdenv.hostPlatform.isLinux;
+      max-substitution-jobs = 32;
+      nar-buffer-size = 134217728;
+      sandbox = isLinux;
       trusted-users = [ adminGroup ];
       use-xdg-base-directories = true;
       warn-dirty = false;

@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   ...
 }:
@@ -8,8 +9,15 @@ let
 in
 {
   home.sessionVariables = {
+    CCACHE_COMPRESS = "1";
+    CCACHE_COMPRESSLEVEL = "1";
+    CCACHE_MAXSIZE = "20G";
+    CCACHE_SLOPPINESS = "time_macros,pch_defines,include_file_mtime";
     EDITOR = "hx";
     VISUAL = "hx";
+  }
+  // lib.optionalAttrs isDarwin {
+    JAVA_HOME = "${pkgs.jdk25.home}";
   };
 
   xdg.configFile."fastfetch/config.jsonc".source = jsonFormat.generate "fastfetch-config.jsonc" {
@@ -66,6 +74,9 @@ in
     starship = {
       enable = true;
       enableZshIntegration = true;
+      settings = {
+        command_timeout = 500;
+      };
     };
 
     zoxide = {
@@ -77,6 +88,22 @@ in
       enable = true;
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
+
+      # reuse the completion dump for 24h so new tabs start fast
+      completionInit = ''
+        () {
+          setopt local_options extended_glob
+          autoload -Uz compinit
+          local dump="''${ZDOTDIR:-$HOME}/.zcompdump"
+          local -a stale
+          stale=( "$dump"(#qN.mh+24) )
+          if [[ ! -f "$dump" ]] || (( $#stale )); then
+            compinit -d "$dump"
+          else
+            compinit -C -d "$dump"
+          fi
+        }
+      '';
 
       history = {
         ignoreAllDups = true;
@@ -94,14 +121,17 @@ in
         wg-up = "sudo wg-quick up gcp";
       };
 
-      initContent =
-        if isDarwin then
-          ''
-            export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-            export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-          ''
-        else
-          "";
+      initContent = lib.mkMerge [
+        (lib.mkOrder 500 ''
+          ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
+          ZSH_AUTOSUGGEST_MANUAL_REBIND=1
+          ZSH_HIGHLIGHT_MAXLENGTH=512
+        '')
+        (lib.mkIf isDarwin ''
+          export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+          export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+        '')
+      ];
     };
   };
 }

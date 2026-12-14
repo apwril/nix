@@ -34,13 +34,14 @@
     dock = {
       autohide = true;
       autohide-delay = 0.0;
-      autohide-time-modifier = 0.15;
-      expose-animation-duration = 0.1;
+      autohide-time-modifier = 0.0;
+      expose-animation-duration = 0.0;
       launchanim = false;
       minimize-to-application = true;
       mru-spaces = false;
       persistent-apps = [
-        "/System/Applications/Utilities/Terminal.app"
+        "/Applications/Nix Apps/Ghostty.app"
+        "/Applications/Google Chrome.app"
         "/Applications/Nix Apps/Visual Studio Code.app"
         "/Applications/1Password.app"
         "/Applications/Nix Apps/Discord.app"
@@ -71,11 +72,20 @@
     };
 
     CustomUserPreferences = {
+      NSGlobalDomain = {
+        NSAutomaticTextCompletionEnabled = false;
+        QLPanelAnimationDuration = 0;
+        WebAutomaticSpellingCorrectionEnabled = false;
+      };
       "com.apple.AdLib" = {
         allowApplePersonalizedAdvertising = false;
       };
       "com.apple.CrashReporter" = {
         DialogType = "none";
+      };
+      "com.apple.Safari" = {
+        SuppressSearchSuggestions = true;
+        UniversalSearchEnabled = false;
       };
       "com.apple.Siri" = {
         StatusMenuVisible = false;
@@ -85,6 +95,11 @@
       "com.apple.TimeMachine" = {
         DoNotOfferNewDisksForBackup = true;
       };
+      "com.apple.WindowManager" = {
+        EnableStandardClickToShowDesktop = false;
+        EnableTiledWindowMargins = false;
+        GloballyEnabled = false;
+      };
       "com.apple.assistant.support" = {
         "Assistant Enabled" = false;
         "Search Queries Data Sharing Status" = 2;
@@ -93,8 +108,19 @@
         DSDontWriteNetworkStores = true;
         DSDontWriteUSBStores = true;
       };
+      "com.apple.dock" = {
+        springboard-hide-duration = 0;
+        springboard-page-duration = 0;
+        springboard-show-duration = 0;
+        wvous-br-corner = 0;
+      };
       "com.apple.finder" = {
         DisableAllAnimations = true;
+      };
+      "com.apple.frameworks.diskimages" = {
+        skip-verify = true;
+        skip-verify-locked = true;
+        skip-verify-remote = true;
       };
       "com.apple.lookup.shared" = {
         LookupSuggestionsDisabled = true;
@@ -102,6 +128,112 @@
       "com.apple.screencapture" = {
         disable-shadow = true;
         type = "png";
+      };
+      "com.apple.spotlight" = {
+        orderedItems = [
+          {
+            enabled = true;
+            name = "APPLICATIONS";
+          }
+          {
+            enabled = true;
+            name = "SYSTEM_PREFS";
+          }
+          {
+            enabled = true;
+            name = "CALCULATOR";
+          }
+          {
+            enabled = true;
+            name = "CONVERSION";
+          }
+          {
+            enabled = true;
+            name = "DIRECTORIES";
+          }
+          {
+            enabled = true;
+            name = "DOCUMENTS";
+          }
+          {
+            enabled = true;
+            name = "PDF";
+          }
+          {
+            enabled = false;
+            name = "BOOKMARKS";
+          }
+          {
+            enabled = false;
+            name = "CONTACT";
+          }
+          {
+            enabled = false;
+            name = "EVENT_TODO";
+          }
+          {
+            enabled = false;
+            name = "FONTS";
+          }
+          {
+            enabled = false;
+            name = "IMAGES";
+          }
+          {
+            enabled = false;
+            name = "MENU_DEFINITION";
+          }
+          {
+            enabled = false;
+            name = "MENU_EXPRESSION";
+          }
+          {
+            enabled = false;
+            name = "MENU_OTHER";
+          }
+          {
+            enabled = false;
+            name = "MENU_SPOTLIGHT_SUGGESTIONS";
+          }
+          {
+            enabled = false;
+            name = "MENU_WEBSEARCH";
+          }
+          {
+            enabled = false;
+            name = "MESSAGES";
+          }
+          {
+            enabled = false;
+            name = "MOVIES";
+          }
+          {
+            enabled = false;
+            name = "MUSIC";
+          }
+          {
+            enabled = false;
+            name = "PRESENTATIONS";
+          }
+          {
+            enabled = false;
+            name = "SOURCE";
+          }
+          {
+            enabled = false;
+            name = "SPREADSHEETS";
+          }
+        ];
+      };
+      "com.google.Chrome" = {
+        AutofillAddressEnabled = false;
+        AutofillCreditCardEnabled = false;
+        BackgroundModeEnabled = false;
+        DefaultBrowserSettingEnabled = false;
+        HighEfficiencyModeEnabled = true;
+        MetricsReportingEnabled = false;
+        PasswordManagerEnabled = false;
+        PromotionalTabsEnabled = false;
       };
     };
 

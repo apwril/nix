@@ -39,8 +39,11 @@ in
       core = {
         autocrlf = "input";
         editor = "hx";
+        fsmonitor = true;
+        untrackedCache = true;
       };
 
+      feature.manyFiles = true;
       init.defaultBranch = "main";
       branch.sort = "-committerdate";
 
@@ -51,7 +54,12 @@ in
 
       merge.conflictStyle = "zdiff3";
       rerere.enabled = true;
-      fetch.prune = true;
+
+      fetch = {
+        parallel = 0;
+        prune = true;
+        writeCommitGraph = true;
+      };
       pull.rebase = true;
       push.autoSetupRemote = true;
 
