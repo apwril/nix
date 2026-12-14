@@ -3,6 +3,7 @@
     LaunchServices.LSQuarantine = false;
 
     NSGlobalDomain = {
+      AppleInterfaceStyle = "Dark";
       AppleKeyboardUIMode = 3;
       AppleMeasurementUnits = "Centimeters";
       AppleMetricUnits = 1;
@@ -44,9 +45,7 @@
         "/Applications/Nix Apps/Ghostty.app"
         "/Applications/Google Chrome.app"
         "/Applications/Nix Apps/Visual Studio Code.app"
-        "/Applications/Nix Apps/GitHub Desktop.app"
         "/Applications/1Password.app"
-        "/Applications/Nix Apps/Discord.app"
         "/Applications/Nix Apps/Signal.app"
         "/Applications/Nix Apps/Spotify.app"
         "/Applications/Nix Apps/Prism Launcher.app"
@@ -87,6 +86,7 @@
     CustomUserPreferences = {
       NSGlobalDomain = {
         NSAutomaticTextCompletionEnabled = false;
+        NSGlassTintAmount = 0.8;
         QLPanelAnimationDuration = 0;
         WebAutomaticSpellingCorrectionEnabled = false;
       };
@@ -108,6 +108,7 @@
         EnableStandardClickToShowDesktop = false;
         EnableTiledWindowMargins = false;
         GloballyEnabled = false;
+        HideDesktop = true;
       };
       "com.apple.assistant.support" = {
         "Assistant Enabled" = false;
