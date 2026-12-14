@@ -37,33 +37,46 @@
       autohide-time-modifier = 0.0;
       expose-animation-duration = 0.0;
       launchanim = false;
+      magnification = false;
       minimize-to-application = true;
       mru-spaces = false;
       persistent-apps = [
         "/Applications/Nix Apps/Ghostty.app"
         "/Applications/Google Chrome.app"
         "/Applications/Nix Apps/Visual Studio Code.app"
+        "/Applications/Nix Apps/GitHub Desktop.app"
         "/Applications/1Password.app"
         "/Applications/Nix Apps/Discord.app"
         "/Applications/Nix Apps/Signal.app"
         "/Applications/Nix Apps/Spotify.app"
         "/Applications/Nix Apps/Prism Launcher.app"
       ];
+      persistent-others = [ ];
       show-recents = false;
-      tilesize = 44;
+      tilesize = 68;
+      wvous-br-corner = 1;
     };
 
     finder = {
       AppleShowAllExtensions = true;
       AppleShowAllFiles = true;
+      CreateDesktop = false;
       FXDefaultSearchScope = "SCcf";
       FXEnableExtensionChangeWarning = false;
       FXPreferredViewStyle = "Nlsv";
+      FXRemoveOldTrashItems = true;
+      NewWindowTarget = "Home";
       QuitMenuItem = true;
+      ShowExternalHardDrivesOnDesktop = false;
+      ShowHardDrivesOnDesktop = false;
+      ShowMountedServersOnDesktop = false;
       ShowPathbar = true;
+      ShowRemovableMediaOnDesktop = false;
       ShowStatusBar = true;
+      _FXEnableColumnAutoSizing = true;
       _FXShowPosixPathInTitle = true;
       _FXSortFoldersFirst = true;
+      _FXSortFoldersFirstOnDesktop = true;
     };
 
     trackpad = {
@@ -108,10 +121,12 @@
         springboard-hide-duration = 0;
         springboard-page-duration = 0;
         springboard-show-duration = 0;
-        wvous-br-corner = 0;
       };
       "com.apple.finder" = {
         DisableAllAnimations = true;
+        OpenWindowForNewRemovableDisk = false;
+        ShowRecentTags = false;
+        WarnOnEmptyTrash = false;
       };
       "com.apple.frameworks.diskimages" = {
         skip-verify = true;
@@ -225,7 +240,6 @@
         AutofillAddressEnabled = false;
         AutofillCreditCardEnabled = false;
         BackgroundModeEnabled = false;
-        DefaultBrowserSettingEnabled = false;
         HighEfficiencyModeEnabled = true;
         MetricsReportingEnabled = false;
         PasswordManagerEnabled = false;

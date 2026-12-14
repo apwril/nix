@@ -34,8 +34,10 @@ in
       thistle-wg.HostName = "10.100.0.3";
       nettle.HostName = "192.168.1.45";
       nettle-wg.HostName = "10.100.0.4";
+      moss.HostName = "moss.local";
+      moss-wg.HostName = "10.100.0.5";
 
-      "gcp gcp-wg thistle thistle-wg nettle nettle-wg" = {
+      "gcp gcp-wg thistle thistle-wg nettle nettle-wg moss moss-wg" = {
         User = "april";
         IdentityFile = "~/.ssh/main.pub";
         IdentitiesOnly = true;

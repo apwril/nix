@@ -50,9 +50,17 @@ stdenvNoCC.mkDerivation {
     mkdir -p src patched
 
     # copy to writable files so nerd-font-patcher can preserve head and os/2 flags,
-    # excluding condensed widths and book (which collides with regular in nerd-font-patcher)
+    # keeping normal weights (without book, which collides with regular) plus retina semicondensed
     find "${berkeley-mono}/share/fonts/truetype" -maxdepth 1 -type f -name '*.ttf' \
       ! -name '*Condensed*' ! -name '*Book*' -exec cp {} src/ \;
+    for style in \
+      "Berkeley Mono Retina SemiCondensed.ttf" \
+      "Berkeley Mono Retina SemiCondensed Oblique.ttf" \
+      "Berkeley Mono Bold SemiCondensed.ttf" \
+      "Berkeley Mono Bold SemiCondensed Oblique.ttf"
+    do
+      cp "${berkeley-mono}/share/fonts/truetype/$style" src/
+    done
     chmod 644 src/*.ttf
 
     jobs="''${NIX_BUILD_CORES:-1}"

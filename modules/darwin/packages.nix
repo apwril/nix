@@ -19,6 +19,7 @@ in
   environment.systemPackages = [
     brewCasks.discord
     brewCasks.ghostty
+    brewCasks.github
     brewCasks.prismlauncher
     brewCasks.shottr
     brewCasks.signal
