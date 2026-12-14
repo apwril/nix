@@ -47,20 +47,25 @@ stdenvNoCC.mkDerivation {
 
   buildPhase = ''
     runHook preBuild
-    mkdir -p patched
+    mkdir -p src patched
+
+    # copy to writable files so nerd-font-patcher can preserve head and os/2 flags,
+    # excluding condensed widths and book (which collides with regular in nerd-font-patcher)
+    find "${berkeley-mono}/share/fonts/truetype" -maxdepth 1 -type f -name '*.ttf' \
+      ! -name '*Condensed*' ! -name '*Book*' -exec cp {} src/ \;
+    chmod 644 src/*.ttf
 
     jobs="''${NIX_BUILD_CORES:-1}"
     if [ "$jobs" -le 0 ]; then
       jobs=1
     fi
 
-    # patch all 24 normal width styles in parallel, leaving condensed styles untouched
-    find "${berkeley-mono}/share/fonts/truetype" -maxdepth 1 -type f -name '*.ttf' ! -name '*Condensed*' -print0 \
+    find src -maxdepth 1 -type f -name '*.ttf' -print0 \
       | xargs -0 -n 1 -P "$jobs" \
           nerd-font-patcher \
             --complete \
             --careful \
-            --makegroups 2 \
+            --makegroups 3 \
             --no-progressbars \
             --quiet \
             --outputdir patched
