@@ -29,7 +29,6 @@ in
     brewCasks.prismlauncher
     shottr
     brewCasks.signal
-    brewCasks.visual-studio-code
     jtreg
     pkgs.llvmPackages.clang-tools
     spotify

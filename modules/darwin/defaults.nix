@@ -44,7 +44,7 @@
       persistent-apps = [
         "/Applications/Nix Apps/Ghostty.app"
         "/Applications/Google Chrome.app"
-        "/Applications/Nix Apps/Visual Studio Code.app"
+        "/Applications/Visual Studio Code.app"
         "/Applications/1Password.app"
         "/Applications/Nix Apps/Signal.app"
         "/Applications/Nix Apps/Spotify.app"

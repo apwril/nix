@@ -19,6 +19,7 @@
       "github"
       "google-chrome"
       "mullvad-vpn"
+      "visual-studio-code"
     ];
   };
 }
