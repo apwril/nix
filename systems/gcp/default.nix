@@ -13,6 +13,7 @@
     secrets = {
       "wireguard/private-key" = { };
       "wireguard/peers/desktop-psk" = { };
+      "wireguard/peers/moss-psk" = { };
       "wireguard/peers/nettle-psk" = { };
       "wireguard/peers/thistle-psk" = { };
     };
@@ -47,6 +48,12 @@
         publicKey = "ehG5yxipTq4Xipgx8oRlFvVVNOpPEU07EQQBPo746Vo=";
         presharedKeyFile = config.sops.secrets."wireguard/peers/nettle-psk".path;
         allowedIPs = [ "10.100.0.4/32" ];
+      }
+      {
+        name = "moss";
+        publicKey = "vQCSASNfC1ytzDdrdod1VW0FpzSxhaMf1nPbIk4o8Bo=";
+        presharedKeyFile = config.sops.secrets."wireguard/peers/moss-psk".path;
+        allowedIPs = [ "10.100.0.5/32" ];
       }
     ];
   };

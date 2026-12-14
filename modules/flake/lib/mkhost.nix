@@ -4,7 +4,7 @@
   pkgsFor,
 }:
 let
-  inherit (inputs) nixpkgs self;
+  inherit (inputs) nix-darwin nixpkgs self;
   inherit (lib.attrsets) mapAttrs;
 in
 name:
@@ -14,15 +14,13 @@ name:
   modules ? [ ],
 }:
 let
-  system = "${arch}-linux";
+  isDarwin = class == "darwin";
+  system = "${arch}-${if isDarwin then "darwin" else "linux"}";
   inputs' = mapAttrs (_: mapAttrs (_: v: v.${system} or v)) inputs;
-in
-nixpkgs.lib.nixosSystem {
-  specialArgs = {
-    inherit inputs self;
-  };
 
-  modules = modules ++ [
+  systemBuilder = if isDarwin then nix-darwin.lib.darwinSystem else nixpkgs.lib.nixosSystem;
+
+  commonModules = modules ++ [
     "${self}/modules/${class}/default.nix"
 
     {
@@ -48,7 +46,25 @@ nixpkgs.lib.nixosSystem {
 
       nixpkgs.pkgs = pkgsFor.${system};
     }
-
-    nixpkgs.nixosModules.readOnlyPkgs
   ];
+in
+systemBuilder {
+  specialArgs = {
+    inherit inputs self;
+  };
+
+  modules =
+    commonModules
+    ++ lib.lists.optionals (!isDarwin) [ nixpkgs.nixosModules.readOnlyPkgs ]
+    ++ lib.lists.optionals isDarwin [
+      {
+        key = "darwin#hostname";
+        _file = "${__curPos.file}";
+
+        networking = {
+          computerName = name;
+          localHostName = name;
+        };
+      }
+    ];
 }

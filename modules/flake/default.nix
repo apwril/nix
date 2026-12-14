@@ -22,6 +22,8 @@ let
   forAllSystems = fn: lib.attrsets.mapAttrs (_: fn) pkgsFor;
 
   hosts = import ../../systems;
+  nixosHosts = lib.attrsets.filterAttrs (_: h: (h.class or "nixos") == "nixos") hosts;
+  darwinHosts = lib.attrsets.filterAttrs (_: h: (h.class or "nixos") == "darwin") hosts;
 in
 {
   lib = import ./lib {
@@ -38,5 +40,6 @@ in
 
   checks = forAllSystems (pkgs: import ./checks { inherit pkgs self; });
 
-  nixosConfigurations = lib.attrsets.mapAttrs self.lib.mkHost hosts;
+  nixosConfigurations = lib.attrsets.mapAttrs self.lib.mkHost nixosHosts;
+  darwinConfigurations = lib.attrsets.mapAttrs self.lib.mkHost darwinHosts;
 }

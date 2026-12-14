@@ -2,6 +2,9 @@
   pkgs,
   ...
 }:
+let
+  adminGroup = if pkgs.stdenv.hostPlatform.isDarwin then "@admin" else "@wheel";
+in
 {
   nix = {
     package = pkgs.lixPackageSets.stable.lix;
@@ -14,7 +17,7 @@
 
     settings = {
       accept-flake-config = false;
-      allowed-users = [ "@wheel" ];
+      allowed-users = [ adminGroup ];
       auto-optimise-store = true;
       experimental-features = [
         "flakes"
@@ -23,7 +26,7 @@
       flake-registry = "";
       max-jobs = "auto";
       sandbox = pkgs.stdenv.hostPlatform.isLinux;
-      trusted-users = [ "@wheel" ];
+      trusted-users = [ adminGroup ];
       use-xdg-base-directories = true;
       warn-dirty = false;
     };

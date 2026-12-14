@@ -3,6 +3,7 @@
 
   imports = [
     ../base
+    ../base/users
     ./networking
     ./programs
     ./secrets.nix
