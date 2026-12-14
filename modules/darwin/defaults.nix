@@ -83,10 +83,6 @@
       "com.apple.CrashReporter" = {
         DialogType = "none";
       };
-      "com.apple.Safari" = {
-        SuppressSearchSuggestions = true;
-        UniversalSearchEnabled = false;
-      };
       "com.apple.Siri" = {
         StatusMenuVisible = false;
         UserHasDeclinedEnable = true;
