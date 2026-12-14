@@ -1,10 +1,12 @@
 {
   inputs',
   pkgs,
+  self,
   ...
 }:
 let
   brewCasks = inputs'.brew-nix.packages;
+  jtreg = pkgs.callPackage "${self}/pkgs/jtreg.nix" { };
 
   spotify = brewCasks.spotify.overrideAttrs (oldAttrs: {
     src = pkgs.fetchurl {
@@ -21,48 +23,98 @@ in
     brewCasks.shottr
     brewCasks.signal
     brewCasks.visual-studio-code
+    jtreg
+    pkgs.llvmPackages.clang-tools
     spotify
   ]
   ++ builtins.attrValues {
     inherit (pkgs)
-      # openjdk build dependencies (pairs with xcode clt)
+      # openjdk build, test, docs and profiling stack (pairs with xcode clt)
+      ant
+      async-profiler
       autoconf
+      automake
       bash
+      capstone
       ccache
       coreutils
       diffutils
       findutils
       gawk
+      gnum4
       gnugrep
       gnumake
       gnused
-      jdk25
+      gradle
+      graphviz
+      gtest
+      html-tidy
+      libtool
+      maven
+      pandoc
+      perl
       pkg-config
       unzip
       zip
+      zulu27
 
-      # cli, dev and vpn tools
+      # zig, rust, c/c++, python, typescript and nix toolchains
+      basedpyright
+      bear
+      biome
+      bun
+      cargo
+      cargo-nextest
+      clippy
+      cmake
+      deadnix
+      meson
+      ninja
+      nixd
+      nixfmt
+      nodejs
+      pnpm
+      python3
+      ruff
+      rust-analyzer
+      rustc
+      rustfmt
+      statix
+      ty
+      typescript
+      typescript-language-server
+      uv
+      zig
+      zls
+
+      # media, networking and general cli tools
       age
-      bat
-      btop
       curl
-      direnv
-      eza
+      dnsutils
+      dust
       fastfetch
       fd
-      fzf
-      gh
+      ffmpeg
       git
       git-lfs
-      helix
+      hyperfine
+      imagemagick
       jq
+      mtr
+      p7zip
+      procs
       ripgrep
+      sd
       sops
       ssh-to-age
-      starship
+      tokei
+      tree
+      wget
       wireguard-go
       wireguard-tools
-      zoxide
+      xh
+      yq-go
+      yt-dlp
       ;
   };
 }

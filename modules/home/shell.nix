@@ -1,11 +1,13 @@
 {
   lib,
   pkgs,
+  self,
   ...
 }:
 let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
   jsonFormat = pkgs.formats.json { };
+  jtreg = pkgs.callPackage "${self}/pkgs/jtreg.nix" { };
 in
 {
   home.sessionVariables = {
@@ -13,11 +15,15 @@ in
     CCACHE_COMPRESSLEVEL = "1";
     CCACHE_MAXSIZE = "20G";
     CCACHE_SLOPPINESS = "time_macros,pch_defines,include_file_mtime";
-    EDITOR = "hx";
-    VISUAL = "hx";
+    EDITOR = "micro";
+    GTEST_SOURCE = "${pkgs.gtest.src}";
+    JT_HOME = "${jtreg}";
+    RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+    VISUAL = "micro";
   }
   // lib.optionalAttrs isDarwin {
-    JAVA_HOME = "${pkgs.jdk25.home}";
+    JAVA_HOME = "${pkgs.zulu27.home}";
+    JDK25_HOME = "${pkgs.jdk25.home}";
   };
 
   xdg.configFile."fastfetch/config.jsonc".source = jsonFormat.generate "fastfetch-config.jsonc" {
@@ -69,14 +75,6 @@ in
     fzf = {
       enable = true;
       enableZshIntegration = true;
-    };
-
-    starship = {
-      enable = true;
-      enableZshIntegration = true;
-      settings = {
-        command_timeout = 500;
-      };
     };
 
     zoxide = {

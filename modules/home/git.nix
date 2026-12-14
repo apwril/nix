@@ -4,62 +4,57 @@
 }:
 let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
+  signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINVLzKXoBVMvVQmWws3zTcROULwauF7cj+hYzEG0RJZM";
 in
 {
   programs.git = {
     enable = true;
     lfs.enable = true;
 
+    signing = {
+      format = "ssh";
+      key = signingKey;
+      signer =
+        if isDarwin then "/Applications/1Password.app/Contents/MacOS/op-ssh-sign" else "op-ssh-sign";
+      signByDefault = true;
+    };
+
+    ignores = [
+      ".DS_Store"
+      ".AppleDouble"
+      ".LSOverride"
+      "._*"
+      ".Spotlight-V100"
+      ".Trashes"
+    ];
+
     settings = {
       user = {
-        name = "aprilivy";
+        name = "April Ivy";
         email = "aivy@openjdk.org";
-        signingKey = "~/.ssh/main.pub";
-      };
-
-      gpg = {
-        format = "ssh";
-        ssh = {
-          allowedSignersFile = "~/.ssh/allowed_signers";
-          program =
-            if isDarwin then "/Applications/1Password.app/Contents/MacOS/op-ssh-sign" else "op-ssh-sign";
-        };
-      };
-
-      commit = {
-        gpgSign = true;
-        verbose = true;
-      };
-
-      tag = {
-        gpgSign = true;
-        sort = "version:refname";
       };
 
       core = {
-        autocrlf = "input";
-        editor = "hx";
+        autocrlf = false;
+        editor = "code --wait";
         fsmonitor = true;
         untrackedCache = true;
+        whitespace = "fix";
       };
 
       feature.manyFiles = true;
+      gpg.ssh.allowedSignersFile = "~/.ssh/allowed_signers";
+      url."git@github.com:".insteadOf = "https://github.com/";
       init.defaultBranch = "main";
       branch.sort = "-committerdate";
-
-      diff = {
-        algorithm = "histogram";
-        colorMoved = "plain";
-      };
-
-      merge.conflictStyle = "zdiff3";
-      rerere.enabled = true;
 
       fetch = {
         parallel = 0;
         prune = true;
+        prunetags = false;
         writeCommitGraph = true;
       };
+
       pull.rebase = true;
       push.autoSetupRemote = true;
 
@@ -69,12 +64,33 @@ in
         updateRefs = true;
       };
 
-      help.autocorrect = "prompt";
+      diff = {
+        algorithm = "histogram";
+        colorMoved = "default";
+      };
 
-      url = {
-        "git@github.com:".pushInsteadOf = "https://github.com/";
-        "git@codeberg.org:".pushInsteadOf = "https://codeberg.org/";
+      merge.conflictStyle = "zdiff3";
+      rerere.enabled = true;
+
+      alias = {
+        lg = "log --oneline --graph --decorate --all";
+        st = "status -sb";
+        undo = "reset --soft HEAD~1";
+        unwip = "reset HEAD~1";
+        wip = ''commit -am "wip"'';
       };
     };
   };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      line-numbers = true;
+      navigate = true;
+      syntax-theme = "ansi";
+    };
+  };
+
+  catppuccin.delta.enable = false;
 }

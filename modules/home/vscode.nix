@@ -12,6 +12,7 @@ let
     "editor.fontLigatures" = true;
     "terminal.integrated.fontFamily" = "'BerkeleyMono Nerd Font'";
     "telemetry.telemetryLevel" = "off";
+    "workbench.colorTheme" = "Catppuccin Mocha";
   };
 in
 {
