@@ -16,6 +16,7 @@
     # apps needing /Applications, system daemons or native self updaters
     casks = [
       "1password"
+      "github"
       "google-chrome"
       "mullvad-vpn"
     ];

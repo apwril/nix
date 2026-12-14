@@ -8,14 +8,7 @@ let
   brewCasks = inputs'.brew-nix.packages;
   jtreg = pkgs.callPackage "${self}/pkgs/jtreg.nix" { };
 
-  # brew-nix unpackers leave appledouble (._*) and 7z xattr sidecar files inside some
-  # app bundles, breaking apple's sealed code signature
-  github = brewCasks.github.overrideAttrs (old: {
-    installPhase = (old.installPhase or "") + ''
-      find "$out/Applications" -name '._*' -delete
-    '';
-  });
-
+  # brew-nix 7z unpacker leaves dropbox xattr sidecar files inside shottr, breaking codesign
   shottr = brewCasks.shottr.overrideAttrs (old: {
     installPhase = (old.installPhase or "") + ''
       find "$out/Applications" -name '*:com.dropbox.attrs' -delete
@@ -33,7 +26,6 @@ in
   environment.systemPackages = [
     brewCasks.discord
     brewCasks.ghostty
-    github
     brewCasks.prismlauncher
     shottr
     brewCasks.signal
