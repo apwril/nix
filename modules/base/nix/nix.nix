@@ -36,6 +36,7 @@ in
       max-substitution-jobs = 32;
       nar-buffer-size = 134217728;
       sandbox = isLinux;
+      tarball-ttl = 0;
       trusted-users = [ adminGroup ];
       use-xdg-base-directories = true;
       warn-dirty = false;
