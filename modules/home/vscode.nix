@@ -8,9 +8,9 @@ let
   settingsDir =
     if isDarwin then "$HOME/Library/Application Support/Code/User" else "$HOME/.config/Code/User";
   seedSettings = (pkgs.formats.json { }).generate "vscode-seed-settings.json" {
-    "editor.fontFamily" = "'Berkeley Mono', monospace";
+    "editor.fontFamily" = "'BerkeleyMono Nerd Font', 'Berkeley Mono', monospace";
     "editor.fontLigatures" = true;
-    "terminal.integrated.fontFamily" = "'Berkeley Mono'";
+    "terminal.integrated.fontFamily" = "'BerkeleyMono Nerd Font'";
     "telemetry.telemetryLevel" = "off";
   };
 in

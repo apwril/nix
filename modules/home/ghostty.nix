@@ -8,7 +8,7 @@
     settings = {
       auto-update = "off";
       confirm-close-surface = false;
-      font-family = "Berkeley Mono";
+      font-family = "BerkeleyMono Nerd Font";
       font-size = 13;
       macos-option-as-alt = true;
       macos-titlebar-style = "tabs";
