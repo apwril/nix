@@ -8,6 +8,20 @@ let
   brewCasks = inputs'.brew-nix.packages;
   jtreg = pkgs.callPackage "${self}/pkgs/jtreg.nix" { };
 
+  # brew-nix unpackers leave appledouble (._*) and 7z xattr sidecar files inside some
+  # app bundles, breaking apple's sealed code signature
+  github = brewCasks.github.overrideAttrs (old: {
+    installPhase = (old.installPhase or "") + ''
+      find "$out/Applications" -name '._*' -delete
+    '';
+  });
+
+  shottr = brewCasks.shottr.overrideAttrs (old: {
+    installPhase = (old.installPhase or "") + ''
+      find "$out/Applications" -name '*:com.dropbox.attrs' -delete
+    '';
+  });
+
   spotify = brewCasks.spotify.overrideAttrs (oldAttrs: {
     src = pkgs.fetchurl {
       url = builtins.head oldAttrs.src.urls;
@@ -19,9 +33,9 @@ in
   environment.systemPackages = [
     brewCasks.discord
     brewCasks.ghostty
-    brewCasks.github
+    github
     brewCasks.prismlauncher
-    brewCasks.shottr
+    shottr
     brewCasks.signal
     brewCasks.visual-studio-code
     jtreg
