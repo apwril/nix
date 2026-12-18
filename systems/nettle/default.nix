@@ -62,7 +62,6 @@
   };
 
   infra.minecraft.enable = true;
-  infra.playboxPanel.enable = true;
 
   system.stateVersion = "26.11";
 }

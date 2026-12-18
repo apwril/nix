@@ -58,14 +58,5 @@
     ];
   };
 
-  services.caddy = {
-    enable = true;
-    virtualHosts."toys.aprl.pet".extraConfig = ''
-      reverse_proxy http://10.100.0.4:3100 {
-        flush_interval -1
-      }
-    '';
-  };
-
   system.stateVersion = "26.11";
 }
