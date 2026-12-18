@@ -20,10 +20,17 @@
       "xhci_pci"
     ];
     kernelModules = [ "kvm-intel" ];
-    # prevent rtw8852be wifi dropouts from pcie aspm and low power mode
+    # disable bluetooth driver on rtl8852be combo card to prevent wifi antenna coexistence stalls
+    blacklistedKernelModules = [
+      "btusb"
+      "btrtl"
+    ];
+    kernelParams = [ "pcie_aspm=off" ];
+    # prevent rtw8852be wifi dropouts and latency spikes from pcie aspm, clkreq, and power save
     extraModprobeConfig = ''
-      options rtw89_pci disable_aspm_l1=1 disable_aspm_l1ss=1
+      options rtw89_pci disable_aspm_l1=1 disable_aspm_l1ss=1 disable_clkreq=1
       options rtw89_core disable_ps_mode=1
+      options cfg80211 ieee80211_regdom=GB
     '';
     loader = {
       timeout = 2;
@@ -53,6 +60,8 @@
   };
 
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
+  powerManagement.cpuFreqGovernor = "performance";
 
   services.thermald.enable = lib.mkDefault true;
 }

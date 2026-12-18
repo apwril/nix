@@ -10,7 +10,10 @@
   networking.networkmanager = {
     enable = true;
     unmanaged = [ "wg0" ];
-    wifi.powersave = false;
+    wifi = {
+      powersave = false;
+      scanRandMacAddress = false;
+    };
     ensureProfiles = {
       environmentFiles = [ config.sops.secrets."wifi/env".path ];
       profiles.home = {
@@ -22,6 +25,9 @@
         wifi = {
           mode = "infrastructure";
           ssid = "$WIFI_SSID";
+          band = "a";
+          bssid = "B8:8C:2B:33:A9:CD";
+          powersave = 2;
         };
         wifi-security = {
           auth-alg = "open";
@@ -59,6 +65,17 @@
         persistentKeepalive = 25;
       }
     ];
+  };
+
+  boot.kernel.sysctl = {
+    "net.ipv4.tcp_slow_start_after_idle" = 0;
+    "net.ipv4.tcp_notsent_lowat" = 16384;
+    "net.ipv4.tcp_fastopen" = 3;
+    "net.core.netdev_max_backlog" = 4096;
+    "net.core.rmem_max" = 16777216;
+    "net.core.wmem_max" = 16777216;
+    "net.ipv4.tcp_rmem" = "4096 131072 16777216";
+    "net.ipv4.tcp_wmem" = "4096 65536 16777216";
   };
 
   infra.minecraft.enable = true;
