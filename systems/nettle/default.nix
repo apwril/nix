@@ -79,6 +79,10 @@
   };
 
   infra.minecraft.enable = true;
+  infra.kvksServer = {
+    enable = true;
+    alias = "april";
+  };
 
   system.stateVersion = "26.11";
 }
