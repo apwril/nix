@@ -5,6 +5,7 @@
 {
   imports = [
     ./hardware.nix
+    ./aprl.nix
     ./rtings.nix
   ];
 

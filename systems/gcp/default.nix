@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   ...
 }:
 {
@@ -60,13 +61,20 @@
 
   services.caddy = {
     enable = true;
-    virtualHosts."rtings.aprl.pet" = {
-      logFormat = null;
-      extraConfig = ''
-        header X-Robots-Tag "noindex, nofollow"
-        reverse_proxy http://10.100.0.4:3100
-      '';
-    };
+    virtualHosts =
+      lib.genAttrs
+        [
+          "rtings.aprl.pet"
+          "dash.aprl.pet"
+          "dl.aprl.pet"
+        ]
+        (_: {
+          logFormat = null;
+          extraConfig = ''
+            header X-Robots-Tag "noindex, nofollow"
+            reverse_proxy http://10.100.0.4:3100
+          '';
+        });
   };
 
   system.stateVersion = "26.11";
