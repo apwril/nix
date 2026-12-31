@@ -16,6 +16,11 @@ let
 in
 {
   users.groups.aprl-status = lib.mkIf wg.enable { };
+  # a dynamic user puts the preserved directory under /run/private between runs
+  users.users.aprl-handshakes = lib.mkIf wg.enable {
+    isSystemUser = true;
+    group = "aprl-status";
+  };
   systemd.timers.aprl-handshakes = lib.mkIf wg.enable {
     wantedBy = [ "timers.target" ];
     timerConfig = {
@@ -35,8 +40,7 @@ in
     ];
     serviceConfig = {
       Type = "oneshot";
-      DynamicUser = true;
-      Group = "aprl-status";
+      User = "aprl-handshakes";
       RuntimeDirectory = "aprl-status";
       RuntimeDirectoryMode = "0750";
       RuntimeDirectoryPreserve = "yes";
