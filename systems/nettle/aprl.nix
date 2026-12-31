@@ -44,7 +44,7 @@ in
           check = "https://dash.aprl.pet/api/health";
         }
         {
-          name = "RTINGS";
+          name = "rtings";
           url = "https://rtings.aprl.pet/";
           check = "https://rtings.aprl.pet/api/rtings";
         }
