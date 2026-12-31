@@ -5,6 +5,7 @@
 {
   imports = [
     ./hardware.nix
+    ./rtings.nix
   ];
 
   networking.networkmanager = {
