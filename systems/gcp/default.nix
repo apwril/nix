@@ -3,6 +3,26 @@
   lib,
   ...
 }:
+let
+  previewBots = lib.concatStringsSep "|" [
+    "Bluesky"
+    "cardyb"
+    "Discordbot"
+    "Embedly"
+    "facebookexternalhit"
+    "Facebot"
+    "Iframely"
+    "LinkedInBot"
+    "meta-externalfetcher"
+    "Pinterestbot"
+    "redditbot"
+    "SkypeUriPreview"
+    "Slackbot"
+    "TelegramBot"
+    "Twitterbot"
+    "WhatsApp"
+  ];
+in
 {
   imports = [
     ./hardware.nix
@@ -74,6 +94,14 @@
           extraConfig =
             lib.optionalString (host != "aprl.pet") ''
               header X-Robots-Tag "noindex, nofollow"
+            ''
+            + lib.optionalString (host != "dl.aprl.pet") ''
+              @preview {
+                method GET HEAD
+                header_regexp User-Agent `(?i)\b(${previewBots})\b`
+              }
+              header @preview Cache-Control "no-store"
+              respond @preview 204
             ''
             + ''
               reverse_proxy http://10.100.0.4:3100
