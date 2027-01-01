@@ -118,7 +118,12 @@ in
         "/api/rtings/" = backend;
         "= /mcp" = backend;
         "= /".tryFiles = "/index.html =404";
-        "/".tryFiles = "$uri.html $uri =404";
+        "/" = {
+          tryFiles = "$uri.html $uri =404";
+          extraConfig = ''
+            error_page 404 /404.html;
+          '';
+        };
         "/_app/immutable/".extraConfig = ''
           add_header Cache-Control "public, max-age=31536000, immutable";
         '';

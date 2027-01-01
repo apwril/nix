@@ -87,6 +87,27 @@ in
   };
 
   services.nginx.virtualHosts = {
+    "aprl.pet" = {
+      inherit listen;
+      root = "${release}/share/home";
+      extraConfig = private + ''
+        absolute_redirect off;
+        add_header Referrer-Policy no-referrer always;
+        rewrite ^/about/?$ / permanent;
+        rewrite ^/(?:blogs?|posts|articles?)(?:/(.*))?$ /writing/$1 permanent;
+      '';
+      locations = {
+        "/api/" = api;
+        "/".extraConfig = ''
+          error_page 404 /404.html;
+        '';
+        "= /_redirects".return = "404";
+        "/_app/immutable/".extraConfig = ''
+          add_header Cache-Control "public, max-age=31536000, immutable";
+        '';
+      };
+    };
+    "rtings.aprl.pet".locations."= /api/analytics" = api;
     "dash.aprl.pet" = {
       inherit listen;
       root = "${release}/share/dash";

@@ -64,16 +64,20 @@
     virtualHosts =
       lib.genAttrs
         [
+          "aprl.pet"
           "rtings.aprl.pet"
           "dash.aprl.pet"
           "dl.aprl.pet"
         ]
-        (_: {
+        (host: {
           logFormat = null;
-          extraConfig = ''
-            header X-Robots-Tag "noindex, nofollow"
-            reverse_proxy http://10.100.0.4:3100
-          '';
+          extraConfig =
+            lib.optionalString (host != "aprl.pet") ''
+              header X-Robots-Tag "noindex, nofollow"
+            ''
+            + ''
+              reverse_proxy http://10.100.0.4:3100
+            '';
         });
   };
 
