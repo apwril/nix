@@ -31,6 +31,7 @@ in
     unitConfig.ConditionPathExists = "${release}/bin/aprl";
     environment = {
       APRL_DB = "/var/lib/aprl/aprl.sqlite";
+      NETTLE_FILES_DIR = "/var/lib/aprl/files";
       SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
       APRL_SERVICES = builtins.toJSON [
         {
